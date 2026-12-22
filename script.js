@@ -1,4 +1,4 @@
-const TO = "thirumaniumeshchandra2006@gmail.com";
+const TO = "sanathchandra2005@gmail.com";
 const form = document.getElementById("brief");
 const note = document.getElementById("note");
 const email = document.getElementById("email");
