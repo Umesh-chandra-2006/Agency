@@ -2,7 +2,7 @@
 @font-face{font-family:AnekTe;src:url(assets/fonts/anek-telugu-word.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
 @font-face{font-family:AnekHi;src:url(assets/fonts/anek-devanagari-word.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
 /* The three copies of an estimate book, and the carbon ink that marks them. */
-:root{--ink:#23268a;--ink-soft:#4b4e9e;--white:#fff;--pink:#f7b9c7;--yellow:#f9dc5c;--rule:#c5c7e6;--gap:clamp(5rem,10vw,9rem)}
+:root{--ink:#0f3d33;--ink-soft:#3f665c;--white:#fff;--pista:#b7dfae;--marigold:#ffbf3f;--rule:#c3d6cc;--gap:clamp(5rem,10vw,9rem)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:400 1.125rem/1.5 Anek,system-ui,sans-serif;color:var(--ink);background:var(--white)}
@@ -16,7 +16,7 @@ p{text-wrap:pretty;max-width:36rem}
 .skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:2}
 .skip:focus{top:1rem}
 
-.top{background:var(--pink)}
+.top{background:var(--pista)}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 2rem;padding-block:1.4rem}
 .mark{font-weight:700;font-size:1.3rem;text-decoration:none}
 nav{display:flex;gap:1.6rem}
@@ -28,18 +28,18 @@ nav a:hover{text-decoration:underline}
 .pitch p{font-size:1.3rem;line-height:1.42;max-width:31rem}
 .pitch p+p{margin-top:.8rem}
 
-/* The pad: white copy on top, yellow and ink-edged copies underneath. */
+/* The pad: white copy on top, marigold and pale pista copies underneath. */
 .pad{position:relative;margin:0 1.5rem 1.5rem 0}
 .pad::before,.pad::after{content:"";position:absolute;inset:0;border:1px solid var(--ink)}
-.pad::before{background:#fcdbe2;transform:translate(1.5rem,1.5rem)}
-.pad::after{background:var(--yellow);transform:translate(.75rem,.75rem)}
+.pad::before{background:#dcf0d7;transform:translate(1.5rem,1.5rem)}
+.pad::after{background:var(--marigold);transform:translate(.75rem,.75rem)}
 .sheet{position:relative;z-index:1;background:var(--white);border:1px solid var(--ink);border-top-width:14px;padding:1.1rem 1.4rem 1.2rem}
 .sheet h2{font-size:1.9rem;font-weight:700;padding-bottom:.6rem}
 fieldset{border:0;padding:0;min-width:0}
 .line{display:grid;grid-template-columns:1.35rem 1fr;column-gap:.85rem;align-items:center;border-top:1px solid var(--rule);padding:.5rem 0 .42rem;cursor:pointer;position:relative}
 .line input{position:absolute;opacity:0;width:1.35rem;height:1.35rem;margin:0;left:0;top:.55rem;cursor:pointer}
 .box{width:1.35rem;height:1.35rem;border:1.5px solid var(--ink);position:relative}
-.line:hover .box{background:var(--yellow)}
+.line:hover .box{background:var(--marigold)}
 .line input:focus-visible~.box{outline:3px solid var(--ink);outline-offset:2px}
 .box::after{content:"";position:absolute;left:-.05rem;bottom:.05rem;width:2rem;height:1.9rem;background:var(--ink);clip-path:polygon(4% 55%,16% 50%,34% 76%,92% 2%,99% 7%,37% 98%,30% 98%);opacity:0}
 .line input:checked~.box::after{opacity:1;animation:mark .22s ease-out}
@@ -51,10 +51,10 @@ fieldset{border:0;padding:0;min-width:0}
 .line input:checked~.proof{grid-template-rows:1fr;visibility:visible}
 .note{display:block;border-top:1px solid var(--rule);padding-top:.65rem;font-weight:600}
 textarea{display:block;width:100%;margin-top:.3rem;font:inherit;font-weight:400;color:inherit;line-height:1.7rem;padding:0;border:0;border-radius:0;resize:vertical;background:repeating-linear-gradient(transparent 0 calc(1.7rem - 1px),var(--rule) calc(1.7rem - 1px) 1.7rem);background-attachment:local;min-height:3.4rem}
-textarea::placeholder{color:#6769ad;opacity:1}
+textarea::placeholder{color:#56776d;opacity:1}
 .send{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.3rem;margin-top:1rem}
 .btn{background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:.72rem 1.3rem .62rem}
-.btn:hover{background:#15175f}
+.btn:hover{background:#07271f}
 .plain{font:inherit;color:inherit;background:none;border:0;padding:.5rem 0;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
 .status{font-size:1rem}
 .status:not(:empty){margin-top:.6rem}
@@ -84,8 +84,8 @@ td:last-child{width:20%;padding-right:0}
 .people{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--ink)}
 .ply{padding:clamp(2rem,3.6vw,3.5rem) clamp(1.25rem,3vw,3rem) clamp(2.5rem,4vw,3.5rem);display:flex;flex-direction:column;gap:1rem}
 .ply+.ply{border-left:1px solid var(--ink)}
-.ply.pink{background:var(--pink)}
-.ply.yellow{background:var(--yellow)}
+.ply.pista{background:var(--pista)}
+.ply.marigold{background:var(--marigold)}
 .ply h3{font-size:clamp(2.6rem,4.7vw,4.4rem);font-stretch:75%;font-weight:800;line-height:.88;letter-spacing:-.01em;min-height:1.8em}
 .does{font-size:1.35rem;font-weight:600;line-height:1.25}
 .ply a{margin-top:auto;padding-top:.8rem;font-weight:600;align-self:start}
@@ -98,10 +98,10 @@ td:last-child{width:20%;padding-right:0}
 
 .foot{background:var(--ink);color:#fff;padding-block:clamp(3.5rem,7vw,6rem)}
 .foot h2{font-size:clamp(3.6rem,11vw,10rem);font-stretch:75%;font-weight:800;line-height:.86;letter-spacing:-.02em;margin-bottom:.3em}
-.foot h2 a{text-decoration:none;color:var(--yellow)}
+.foot h2 a{text-decoration:none;color:var(--marigold)}
 .foot h2 a:hover{color:#fff}
 .foot p{overflow-wrap:anywhere}
-.foot :focus-visible{outline-color:var(--yellow)}
+.foot :focus-visible{outline-color:var(--marigold)}
 
 @media (max-width:60rem){
   .hero{grid-template-columns:minmax(0,1fr)}
