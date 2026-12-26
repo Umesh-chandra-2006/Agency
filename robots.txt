@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agency-beryl-zeta-87.vercel.app/sitemap.xml

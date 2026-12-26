@@ -4,7 +4,7 @@
 /* The three copies of an estimate book, and the carbon ink that marks them. */
 :root{--ink:#0f3d33;--ink-soft:#3f665c;--white:#fff;--pista:#b7dfae;--marigold:#ffbf3f;--rule:#c3d6cc;--gap:clamp(5rem,10vw,9rem)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
 body{font:400 1.125rem/1.5 Anek,system-ui,sans-serif;color:var(--ink);background:var(--white)}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:3px}
@@ -17,9 +17,11 @@ p{text-wrap:pretty;max-width:36rem}
 .skip:focus{top:1rem}
 
 .top{background:var(--pista)}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 2rem;padding-block:1.4rem}
-.mark{font-weight:700;font-size:1.3rem;text-decoration:none}
-nav{display:flex;gap:1.6rem}
+.head{position:sticky;top:0;z-index:3;background:var(--pista);border-bottom:1px solid var(--ink)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 2rem;padding-block:.8rem}
+.mark{display:inline-flex;align-items:center;gap:.65rem;font-weight:800;font-size:1.5rem;line-height:1;text-decoration:none}
+.logo{width:27px;height:27px;flex:none}
+nav{display:flex;gap:1.6rem;margin-left:auto}
 nav a{text-decoration:none;padding-block:.35rem}
 nav a:hover{text-decoration:underline}
 
@@ -27,6 +29,10 @@ nav a:hover{text-decoration:underline}
 .pitch h1{font-size:clamp(4rem,10.4vw,9.4rem);font-stretch:75%;font-weight:800;line-height:.92;letter-spacing:-.02em;margin:.06em 0 .3em}
 .pitch p{font-size:1.3rem;line-height:1.42;max-width:31rem}
 .pitch p+p{margin-top:.8rem}
+/* Names fill in as the matching lines on the pad are ticked. */
+.crew{list-style:none;padding:0;display:flex;flex-wrap:wrap;margin-top:2rem}
+.crew li{border:1px solid var(--ink);padding:.6rem 1.1rem .5rem;margin-right:-1px;font-weight:600;transition:background-color .2s,color .2s}
+.crew .on{background:var(--ink);color:#fff}
 
 /* The pad: white copy on top, marigold and pale pista copies underneath. */
 .pad{position:relative;margin:0 1.5rem 1.5rem 0}
@@ -55,6 +61,14 @@ textarea::placeholder{color:#56776d;opacity:1}
 .send{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.3rem;margin-top:1rem}
 .btn{background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:.72rem 1.3rem .62rem}
 .btn:hover{background:#07271f}
+button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.small{padding:.55rem 1rem .45rem}
+.reach{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.2rem;margin-top:.8rem}
+.reach[hidden]{display:none}
+.field{font-weight:600}
+.field input{display:block;width:100%;font:inherit;font-weight:400;color:inherit;background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:.3rem 0 .2rem}
+.trap{position:absolute;left:-200vw}
 .plain{font:inherit;color:inherit;background:none;border:0;padding:.5rem 0;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
 .status{font-size:1rem}
 .status:not(:empty){margin-top:.6rem}
@@ -101,6 +115,14 @@ td:last-child{width:20%;padding-right:0}
 .foot h2 a{text-decoration:none;color:var(--marigold)}
 .foot h2 a:hover{color:#fff}
 .foot p{overflow-wrap:anywhere}
+.base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;margin-top:clamp(3rem,6vw,5rem);padding-top:1.5rem;border-top:1px solid #4b7268}
+
+/* Privacy and 404. */
+.page{padding-block:clamp(3rem,7vw,6rem);min-height:70vh}
+.page h1{font-size:clamp(3rem,8vw,6.5rem);font-stretch:75%;font-weight:800;line-height:.9;letter-spacing:-.015em;margin-bottom:.4em}
+.page h2{font-size:1.7rem;margin:2.2rem 0 .5rem}
+.page p+p{margin-top:.8rem}
+.page .btn{display:inline-block;margin-top:2rem}
 .foot :focus-visible{outline-color:var(--marigold)}
 
 @media (max-width:60rem){
@@ -113,6 +135,10 @@ td:last-child{width:20%;padding-right:0}
   .ply h3{min-height:0}
 }
 @media (max-width:40rem){
+  html{scroll-padding-top:1rem}
+  .head{position:static}
+  .bar{justify-content:space-between}
+  nav{order:3;width:100%;margin:0}
   .pair{grid-template-columns:minmax(0,1fr)}
   .pad{margin-right:1rem}
   .pad::before{transform:translate(1rem,1rem)}
