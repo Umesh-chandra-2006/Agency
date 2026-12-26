@@ -1,4 +1,5 @@
 const TO = "sanathchandra2005@gmail.com";
+const WHATSAPP = "916303336036";
 const $ = (id) => document.getElementById(id);
 const form = $("brief");
 const status = $("status");
@@ -25,6 +26,7 @@ const mailto = () =>
 function update() {
   const who = new Set(ticked().map((i) => i.dataset.who));
   document.querySelectorAll("[data-person]").forEach((p) => p.classList.toggle("on", who.has(p.dataset.person)));
+  $("whatsapp").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(briefText())}`;
   status.textContent = "";
 }
 

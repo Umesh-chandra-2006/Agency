@@ -25,6 +25,8 @@ Turn on Web Analytics in the Vercel project's Analytics tab.
 - **Text and projects:** `index.html`
 - **Colours:** the variables at the top of `style.css`
 - **Contact email:** `TO` in `script.js`, and every `sanathchandra2005@gmail.com` in `index.html` and `privacy.html`
+- **WhatsApp number:** `WHATSAPP` in `script.js`, and the `wa.me` links in `index.html`
+- **Demo websites:** the `#demos` section in `index.html`, with screenshots in `assets/demos`
 - **Domain:** replace `agency-beryl-zeta-87.vercel.app` in `index.html`, `privacy.html`, `robots.txt`, `sitemap.xml` and this file
 
 The Anek typeface is by Ek Type, under the SIL Open Font License (`assets/fonts/OFL.txt`).
